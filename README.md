@@ -1,3 +1,5 @@
+<img src="https://controllertest.com/icon-512.png" alt="controllertest logo" width="96" height="96">
+
 # gamepad-deadzone
 
 A tiny, dependency-free JavaScript function that applies a deadzone to gamepad stick values. It supports two modes:
