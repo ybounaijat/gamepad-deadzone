@@ -8,7 +8,7 @@ function applyDeadzone(x, y, { inner = 0.1, outer = 1.0, mode = "radial" } = {})
 
   // radial: judge the distance from center, keep the direction
   const m = Math.hypot(x, y);
-  if (m < inner) return { x: 0, y: 0 };
+  if (m === 0 || m < inner) return { x: 0, y: 0 };
   const s = scale(m) / m;
   return { x: x * s, y: y * s };
 }

@@ -1,5 +1,6 @@
 const f=require('./gamepad-deadzone.js');const a=require('assert');const close=(p,q)=>Math.abs(p-q)<1e-9;
 let r=f(0.06,0.06); a(r.x===0&&r.y===0,'radial inside (m=0.085)');
+r=f(0,0,{inner:0}); a(r.x===0&&r.y===0,'radial center with inner 0');
 r=f(0.08,0.08,{mode:'axial'}); a(r.x===0&&r.y===0,'axial both below 0.1');
 r=f(0.5,0.08,{mode:'axial'}); a(close(r.x,(0.5-0.1)/0.9)&&r.y===0,'axial keeps big axis, zeroes small axis');
 r=f(0.5,0.08); a(Math.hypot(r.x,r.y)>0 && close(Math.atan2(r.y,r.x),Math.atan2(0.08,0.5)),'radial keeps direction');
